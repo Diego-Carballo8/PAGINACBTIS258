@@ -1,3 +1,107 @@
+// Carousel functionality
+let currentSlide = 0;
+let slides = [];
+let totalSlides = 0;
+let carouselInterval;
+
+function showSlide(index) {
+    if (slides.length === 0) return;
+    
+    slides.forEach(slide => slide.classList.remove('active'));
+    
+    if (index >= totalSlides) {
+        currentSlide = 0;
+    } else if (index < 0) {
+        currentSlide = totalSlides - 1;
+    } else {
+        currentSlide = index;
+    }
+    
+    slides[currentSlide].classList.add('active');
+}
+
+function nextSlide() {
+    showSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+    showSlide(currentSlide - 1);
+}
+
+function startCarousel() {
+    if (slides.length === 0) return;
+    showSlide(0);
+    carouselInterval = setInterval(nextSlide, 4000);
+}
+
+function stopCarousel() {
+    clearInterval(carouselInterval);
+}
+
+// Start carousel when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Solo inicializar carrusel si existe en la página
+    slides = document.querySelectorAll('.carousel-slide');
+    totalSlides = slides.length;
+    
+    if (totalSlides > 0) {
+        startCarousel();
+        
+        // Pause carousel on hover
+        const carousel = document.querySelector('.carousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', stopCarousel);
+            carousel.addEventListener('mouseleave', startCarousel);
+        }
+    }
+    
+    // Inicializar elementos comunes (login, etc) solo si existen
+    initializeCommonElements();
+});
+
+function initializeCommonElements() {
+    const controlInput = document.getElementById('controlNumber');
+    const emailInput = document.getElementById('email');
+    
+    if (controlInput) {
+        controlInput.addEventListener('input', function(e) {
+            const value = e.target.value;
+            const errorElement = document.getElementById('controlError');
+            
+            if (value.length > 0 && !/^\d{8}$/.test(value)) {
+                errorElement.style.display = 'block';
+                e.target.style.borderColor = '#D32F2F';
+            } else {
+                errorElement.style.display = 'none';
+                e.target.style.borderColor = '#DDD';
+            }
+        });
+    }
+    
+    if (emailInput) {
+        emailInput.addEventListener('input', function(e) {
+            const value = e.target.value;
+            const errorElement = document.getElementById('emailError');
+            const emailPattern = /^[a-zA-Z0-9._-]+@cbtis258\.edu\.mx$/;
+            
+            if (value.length > 0 && !emailPattern.test(value)) {
+                errorElement.style.display = 'block';
+                e.target.style.borderColor = '#D32F2F';
+            } else {
+                errorElement.style.display = 'none';
+                e.target.style.borderColor = '#DDD';
+            }
+        });
+    }
+
+    // Restaurar sesión si existe
+    const storedName = localStorage.getItem('studentName');
+    const storedEmail = localStorage.getItem('studentEmail');
+    if (storedName && storedEmail) {
+        showUser(storedName, storedEmail);
+    }
+}
+
 // Career Data
 const careersData = {
     programacion: {
@@ -222,23 +326,17 @@ let selectedInterests = new Set();
 
 document.addEventListener('DOMContentLoaded', function() {
     const testCards = document.querySelectorAll('.test-card');
-    // Si la página no contiene tarjetas del test, no hacemos nada
-    if (testCards && testCards.length > 0) {
-        testCards.forEach(card => {
-            card.addEventListener('click', function() {
-                this.classList.toggle('selected');
-                updateRecommendations();
-            });
+    
+    testCards.forEach(card => {
+        card.addEventListener('click', function() {
+            this.classList.toggle('selected');
+            updateRecommendations();
         });
-    }
+    });
 });
 
 function updateRecommendations() {
     const selectedCards = document.querySelectorAll('.test-card.selected');
-    const resultsDiv = document.getElementById('testResults');
-    const careersDiv = document.getElementById('recommendedCareers');
-    // Si no existe la sección de resultados del test omitimos la ejecución
-    if (!resultsDiv || !careersDiv) return;
     const allSkills = new Set();
     
     selectedCards.forEach(card => {
@@ -264,7 +362,8 @@ function updateRecommendations() {
     
     const recommendations = Array.from(allSkills).map(skill => careerMapping[skill]);
     
-    // resultsDiv y careersDiv ya definidos arriba
+    const resultsDiv = document.getElementById('testResults');
+    const careersDiv = document.getElementById('recommendedCareers');
     
     careersDiv.innerHTML = recommendations.map(career => 
         `<div style="background: var(--primary-red); color: white; padding: 1rem; margin: 0.5rem; border-radius: 8px; display: inline-block; font-weight: bold;">
@@ -359,12 +458,45 @@ function handleLogin(event) {
     }
 
     if (isValid) {
-        alert('¡Inicio de sesión exitoso!\n\n' +
-              'Número de Control: ' + controlNumber + '\n' +
-              'Correo: ' + email + '\n\n' +
-              'Bienvenido al Portal Estudiantil CBTis 258');
+        const name = extractNameFromEmail(email);
+        localStorage.setItem('studentEmail', email);
+        localStorage.setItem('studentName', name);
+        showUser(name, email);
         closeLoginModal();
     }
+}
+
+function extractNameFromEmail(email) {
+    try {
+        const local = email.split('@')[0];
+        // Reemplaza separadores por espacio y elimina números
+        const cleaned = local.replace(/[_\.\-\d]+/g, ' ');
+        const parts = cleaned.split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return local;
+        return parts.map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(' ');
+    } catch (e) {
+        return email;
+    }
+}
+
+function showUser(name, email) {
+    const loginBtn = document.getElementById('loginBtn');
+    const userGreeting = document.getElementById('userGreeting');
+    const welcomeText = document.getElementById('welcomeText');
+
+    if (loginBtn) loginBtn.style.display = 'none';
+    if (welcomeText) welcomeText.textContent = 'Hola, ' + name;
+    if (userGreeting) userGreeting.style.display = 'flex';
+}
+
+function handleLogout() {
+    localStorage.removeItem('studentEmail');
+    localStorage.removeItem('studentName');
+    const loginBtn = document.getElementById('loginBtn');
+    const userGreeting = document.getElementById('userGreeting');
+
+    if (userGreeting) userGreeting.style.display = 'none';
+    if (loginBtn) loginBtn.style.display = 'inline-block';
 }
 
 // Close modal on outside click
@@ -397,41 +529,4 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             });
         }
     });
-});
-
-// Real-time validation feedback
-document.addEventListener('DOMContentLoaded', function() {
-    const controlInput = document.getElementById('controlNumber');
-    const emailInput = document.getElementById('email');
-    
-    if (controlInput) {
-        controlInput.addEventListener('input', function(e) {
-            const value = e.target.value;
-            const errorElement = document.getElementById('controlError');
-            
-            if (value.length > 0 && !/^\d{8}$/.test(value)) {
-                errorElement.style.display = 'block';
-                e.target.style.borderColor = '#D32F2F';
-            } else {
-                errorElement.style.display = 'none';
-                e.target.style.borderColor = '#DDD';
-            }
-        });
-    }
-    
-    if (emailInput) {
-        emailInput.addEventListener('input', function(e) {
-            const value = e.target.value;
-            const errorElement = document.getElementById('emailError');
-            const emailPattern = /^[a-zA-Z0-9._-]+@cbtis258\.edu\.mx$/;
-            
-            if (value.length > 0 && !emailPattern.test(value)) {
-                errorElement.style.display = 'block';
-                e.target.style.borderColor = '#D32F2F';
-            } else {
-                errorElement.style.display = 'none';
-                e.target.style.borderColor = '#DDD';
-            }
-        });
-    }
 });

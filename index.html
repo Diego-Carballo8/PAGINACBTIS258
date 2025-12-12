@@ -7,18 +7,37 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Header con Banner -->
+   
     <div class="header-banner">
-        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=400&fit=crop" alt="Estudiantes CBTis">
-        <div class="banner-overlay">
-            <div class="banner-content">
-                <h1>CBTis 258</h1>
-                <p>Formando profesionales técnicos de excelencia</p>
+        <div class="carousel">
+            <div class="carousel-slide fade active">
+                <img src="https://imgur.com/3MLqTQ3.jpg" alt="CBTis Imagen 1">
             </div>
+            <div class="carousel-slide fade">
+                <img src="https://imgur.com/LL94azw.jpg" alt="CBTis Imagen 2">
+            </div>
+            <div class="carousel-slide fade">
+                <img src="https://imgur.com/I3IVqPv.jpg" alt="CBTis Imagen 3">
+            </div>
+            <div class="carousel-slide fade">
+                <img src="https://imgur.com/wyMTBtp.jpg" alt="CBTis Imagen 4">
+            </div>
+            <div class="carousel-slide fade">
+                <img src="https://imgur.com/8WIwiwA.jpg" alt="CBTis Imagen 5">
+            </div>
+            <div class="carousel-slide fade">
+                <img src="https://imgur.com/uSSoaFY.jpg" alt="CBTis Imagen 6">
+            </div>
+            <div class="carousel-slide fade">
+                <img src="https://imgur.com/GJMovry.jpg" alt="CBTis Imagen 7">
+            </div>
+        </div>
+        <div class="banner-text">
+            <p>UN MOTIVO DE ORGULLO</p>
         </div>
     </div>
 
-    <!-- Header -->
+    
     <header class="header">
         <div class="header-top">
             <div class="logo-section">
@@ -28,38 +47,41 @@
                     <p>Centro de Bachillerato Tecnológico Industrial y de Servicios</p>
                 </div>
             </div>
-            <button class="login-btn" onclick="openLoginModal()">Portal Estudiantil</button>
+                <div id="userArea">
+                    <button class="login-btn" id="loginBtn" onclick="openLoginModal()">Portal Estudiantil</button>
+                    <div id="userGreeting" style="display:none; align-items:center; gap:0.6rem;">
+                        <span id="welcomeText"></span>
+                        <button class="logout-btn" id="logoutBtn" onclick="handleLogout()">Cerrar sesión</button>
+                    </div>
+                </div>
         </div>
     </header>
 
-    <!-- Navigation -->
+    
     <nav class="nav">
         <div class="nav-container">
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
-                <li><a href="test.html#test-vocacional">Test Vocacional</a></li>
+                <li><a href="test.html">Test Vocacional</a></li>
                 <li><a href="#oferta">Oferta Educativa</a></li>
+                <li><a href="#actividades">Actividades</a></li>
                 <li><a href="#servicios">Servicios</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+   
     <section class="hero" id="inicio">
         <h2>Formando el Futuro Tecnológico</h2>
         <p>Excelencia académica y preparación profesional</p>
-        <a href="test.html#test-vocacional" class="cta-button">¿No sabes qué carrera elegir? Haz nuestro test</a>
+        <a href="test.html" class="cta-button">¿No sabes qué carrera elegir? Haz nuestro test</a>
     </section>
 
-    <!-- Test Vocacional movido a test.html -->
-
-    <!-- Oferta Educativa -->
     <section class="section" id="oferta">
         <h2 class="section-title">Oferta Educativa</h2>
         <p class="section-subtitle">Haz clic en cualquier carrera para ver información completa</p>
         <div class="cards">
-            <!-- Programación -->
             <div class="card career-card" onclick="openCareerModal('programacion')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=250&fit=crop" alt="Programación">
@@ -69,7 +91,6 @@
                 <button class="card-btn">Ver más información →</button>
             </div>
 
-            <!-- Mecánica Industrial -->
             <div class="card career-card" onclick="openCareerModal('mecanica')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=250&fit=crop" alt="Mecánica Industrial">
@@ -79,7 +100,6 @@
                 <button class="card-btn">Ver más información →</button>
             </div>
 
-            <!-- Alimentos y Bebidas -->
             <div class="card career-card" onclick="openCareerModal('alimentos')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&h=250&fit=crop" alt="Alimentos y Bebidas">
@@ -89,7 +109,6 @@
                 <button class="card-btn">Ver más información →</button>
             </div>
 
-            <!-- Soporte -->
             <div class="card career-card" onclick="openCareerModal('soporte')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=400&h=250&fit=crop" alt="Soporte">
@@ -99,7 +118,6 @@
                 <button class="card-btn">Ver más información →</button>
             </div>
 
-            <!-- Contabilidad -->
             <div class="card career-card" onclick="openCareerModal('contabilidad')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&h=250&fit=crop" alt="Contabilidad">
@@ -109,7 +127,6 @@
                 <button class="card-btn">Ver más información →</button>
             </div>
 
-            <!-- Hospedaje -->
             <div class="card career-card" onclick="openCareerModal('hospedaje')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=250&fit=crop" alt="Hospedaje">
@@ -119,7 +136,6 @@
                 <button class="card-btn">Ver más información →</button>
             </div>
 
-            <!-- Robótica -->
             <div class="card career-card" onclick="openCareerModal('robotica')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=250&fit=crop" alt="Robótica">
@@ -129,7 +145,6 @@
                 <button class="card-btn">Ver más información →</button>
             </div>
 
-            <!-- IA -->
             <div class="card career-card" onclick="openCareerModal('ia')">
                 <div class="card-image">
                     <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=250&fit=crop" alt="Inteligencia Artificial">
@@ -141,7 +156,260 @@
         </div>
     </section>
 
-    <!-- Servicios -->
+    <!-- NUEVA SECCIÓN: ACTIVIDADES -->
+    <section class="section activities-section" id="actividades">
+        <h2 class="section-title">🎨 Actividades Extracurriculares</h2>
+        <p class="section-subtitle">Desarrolla tus habilidades más allá del aula</p>
+
+        <!-- Actividades Culturales -->
+        <div class="activities-category">
+            <h3 class="category-title">
+                <span class="category-icon">🎭</span>
+                Actividades Culturales
+            </h3>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">🎨</div>
+                    <h4>Pintura y Dibujo</h4>
+                    <p><strong>Aprenderás:</strong> Técnicas de dibujo artístico, teoría del color, composición, perspectiva, acuarela, acrílico y expresión creativa.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 10:00 AM - 11:00 AM</span>
+                        <span class="schedule-item">📍 Laboratorio de Ciencias Experimentales</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🎭</div>
+                    <h4>Teatro</h4>
+                    <p><strong>Aprenderás:</strong> Actuación, expresión corporal, dicción, improvisación, montaje de obras y desarrollo de confianza escénica.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 10:30 AM - 11:00 AM</span>
+                        <span class="schedule-item">📍 Aula 18</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🎶</div>
+                    <h4>Grupo Norteño</h4>
+                    <p><strong>Aprenderás:</strong> Ejecución de instrumentos norteños (acordeón, bajo sexto, tololoche), lectura musical, trabajo en conjunto y repertorio regional.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 10:00 AM - 12:00 PM</span>
+                        <span class="schedule-item">📍 Aula 19</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🎤</div>
+                    <h4>Canto</h4>
+                    <p><strong>Aprenderás:</strong> Técnica vocal, respiración diafragmática, afinación, interpretación, repertorio variado y presentaciones en público.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 10:30 AM - 11:15 AM</span>
+                        <span class="schedule-item">📍 Aula 19</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">✍️</div>
+                    <h4>Arte Manual</h4>
+                    <p><strong>Aprenderás:</strong> Manualidades, artesanías, trabajos en diferentes materiales, técnicas decorativas y proyectos creativos.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 9:00 AM - 11:00 AM</span>
+                        <span class="schedule-item">📍 Aula 17</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🎪</div>
+                    <h4>Rondalla</h4>
+                    <p><strong>Aprenderás:</strong> Ejecución de instrumentos de cuerda, lectura de partituras, armonización, repertorio tradicional y presentaciones grupales.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 9:00 AM - 11:00 AM</span>
+                        <span class="schedule-item">📍 Audiovisuales</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">📚</div>
+                    <h4>Creación Literaria</h4>
+                    <p><strong>Aprenderás:</strong> Técnicas de escritura creativa, narrativa, poesía, análisis literario, desarrollo de personajes y publicación de textos.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Asesoría Personalizada</span>
+                        <span class="schedule-item">📍 Consultar horario</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">💃</div>
+                    <h4>Danza</h4>
+                    <p><strong>Aprenderás:</strong> Coreografías, técnica de danza folklórica y contemporánea, expresión corporal, coordinación y presentaciones en eventos escolares.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 10:00 AM - 11:00 AM</span>
+                        <span class="schedule-item">📍 Explanada</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🎙️</div>
+                    <h4>Declamación / Oratoria</h4>
+                    <p><strong>Aprenderás:</strong> Técnicas de oratoria, dicción, expresión oral, interpretación de textos, manejo de escenario y participación en concursos.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 10:00 AM - 11:00 AM</span>
+                        <span class="schedule-item">📍 Aula 20</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">📸</div>
+                    <h4>Fotografía</h4>
+                    <p><strong>Aprenderás:</strong> Composición fotográfica, manejo de cámara, iluminación, edición digital, técnicas profesionales y creación de portafolio.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">📅 Horario: 9:00 AM - 10:30 AM</span>
+                        <span class="schedule-item">📍 Aula 18</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actividades Deportivas -->
+        <div class="activities-category">
+            <h3 class="category-title">
+                <span class="category-icon">⚽</span>
+                Talleres Deportivos
+            </h3>
+            <p class="activities-schedule-note">📅 <strong>Sábados - Atención:</strong> Entrada 1</p>
+            <div class="activities-grid">
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">♟️</div>
+                    <h4>Ajedrez</h4>
+                    <p><strong>Aprenderás:</strong> Estrategias de juego, aperturas, tácticas, finales, pensamiento lógico y participación en torneos.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Jesús González</span>
+                        <span class="schedule-item">🕐 9:00 AM</span>
+                        <span class="schedule-item">📍 Aula 20</span>
+                    </div>
+                </div>
+
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">🏃</div>
+                    <h4>Atletismo</h4>
+                    <p><strong>Aprenderás:</strong> Técnicas de carrera, saltos, lanzamientos, velocidad, resistencia y competencias estatales.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Saúl Martínez</span>
+                        <span class="schedule-item">🕐 9:00 AM</span>
+                        <span class="schedule-item">📍 Áreas Deportivas</span>
+                    </div>
+                </div>
+
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">🏀</div>
+                    <h4>Basquetbol</h4>
+                    <p><strong>Aprenderás:</strong> Fundamentos del básquetbol, tiro, pase, dribling, defensa, estrategias de juego y trabajo en equipo.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Aldo Ortega</span>
+                        <span class="schedule-item">🕐 10:00 AM</span>
+                        <span class="schedule-item">📍 Canchas Deportivas</span>
+                    </div>
+                </div>
+
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">🥋</div>
+                    <h4>Defensa Personal</h4>
+                    <p><strong>Aprenderás:</strong> Técnicas de autodefensa, disciplina, acondicionamiento físico, confianza y prevención.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Carlos Martínez</span>
+                        <span class="schedule-item">🕐 10:00 AM</span>
+                        <span class="schedule-item">📍 Toldo Azul</span>
+                    </div>
+                </div>
+
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">⚽</div>
+                    <h4>Fútbol Femenil</h4>
+                    <p><strong>Aprenderás:</strong> Técnica futbolística, control del balón, pases, tiros, estrategias de juego y trabajo en equipo.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Iván Eguía</span>
+                        <span class="schedule-item">🕐 8:00 AM</span>
+                        <span class="schedule-item">📍 Cancha de Fútbol</span>
+                    </div>
+                </div>
+
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">⚽</div>
+                    <h4>Fútbol Varonil</h4>
+                    <p><strong>Aprenderás:</strong> Fundamentos del fútbol, técnica, táctica, condición física, jugadas estratégicas y competencias interescolares.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Erick Torres</span>
+                        <span class="schedule-item">🕐 8:00 AM</span>
+                        <span class="schedule-item">📍 Cancha de Fútbol</span>
+                    </div>
+                </div>
+
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">🏐</div>
+                    <h4>Voleibol Femenil</h4>
+                    <p><strong>Aprenderás:</strong> Técnica de voleo, remate, saque, bloqueo, recepción, rotaciones y estrategias de juego.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Ángel Cazares</span>
+                        <span class="schedule-item">🕐 7:00 AM</span>
+                        <span class="schedule-item">📍 Cancha de Voleibol</span>
+                    </div>
+                </div>
+
+                <div class="activity-card sport-card">
+                    <div class="activity-icon">🏐</div>
+                    <h4>Voleibol Varonil</h4>
+                    <p><strong>Aprenderás:</strong> Fundamentos del voleibol, técnicas de ataque y defensa, trabajo colaborativo y competencias estatales.</p>
+                    <div class="activity-schedule">
+                        <span class="schedule-item">👨‍🏫 Instructor: Ángel Cazares</span>
+                        <span class="schedule-item">🕐 9:00 AM</span>
+                        <span class="schedule-item">📍 Cancha de Voleibol</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asesorías -->
+        <div class="activities-category">
+            <h3 class="category-title">
+                <span class="category-icon">📖</span>
+                Asesorías Académicas
+            </h3>
+            <p class="section-subtitle">Apoyo personalizado en todas las materias - Completamente GRATIS</p>
+            <div class="asesorias-info">
+                <div class="asesoria-card">
+                    <h4>📊 ¿Cómo funcionan las asesorías?</h4>
+                    <ul>
+                        <li>✓ Consulta los horarios de asesorías publicados cada semestre</li>
+                        <li>✓ Identifica la materia y al asesor disponible</li>
+                        <li>✓ Asiste en el horario indicado al aula correspondiente</li>
+                        <li>✓ Lleva tus dudas, ejercicios o temas a repasar</li>
+                        <li>✓ Aprovecha el apoyo personalizado del docente</li>
+                    </ul>
+                </div>
+                <div class="asesoria-card">
+                    <h4>📚 Materias disponibles:</h4>
+                    <p>Matemáticas, Inglés, Física, Química, Biología, Historia, Literatura, Informática y todas las materias de tu especialidad técnica.</p>
+                </div>
+                <div class="asesoria-card">
+                    <h4>🎯 Beneficios:</h4>
+                    <ul>
+                        <li>📈 Mejora tu rendimiento académico</li>
+                        <li>✅ Prepárate para exámenes ordinarios y extraordinarios</li>
+                        <li>💯 Refuerza conocimientos específicos</li>
+                        <li>🤝 Atención personalizada o en grupos pequeños</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="activities-cta">
+                <p>📋 <strong>Consulta el horario de asesorías actualizado</strong> en los tableros informativos o con tu tutor</p>
+            </div>
+        </div>
+
+        <div class="activities-cta">
+            <p>🎯 <strong>¡Todas las actividades y asesorías son GRATUITAS!</strong> Inscríbete en Control Escolar</p>
+        </div>
+    </section>
+
     <section class="section" id="servicios">
         <h2 class="section-title">Servicios Estudiantiles</h2>
         <div class="cards services-cards">
@@ -158,12 +426,12 @@
 
             <div class="card service-card">
                 <div class="service-icon">🏋️</div>
-                <h3>Actividades Deportivas</h3>
-                <p>Instalaciones de primer nivel: canchas de fútbol soccer y rápido, basquetbol, voleibol y gimnasio completamente equipado. Talleres deportivos gratuitos de 15+ disciplinas, competencias interescolares y equipos representativos con entrenadores certificados.</p>
+                <h3>Instalaciones Deportivas</h3>
+                <p>Canchas profesionales de fútbol soccer y rápido, basquetbol, voleibol y gimnasio completamente equipado con pesas, cardio y área de CrossFit. Regaderas y vestidores disponibles.</p>
                 <div class="service-features">
                     <span class="feature-tag">Gimnasio equipado</span>
-                    <span class="feature-tag">15+ deportes</span>
-                    <span class="feature-tag">Torneos</span>
+                    <span class="feature-tag">5 canchas</span>
+                    <span class="feature-tag">Acceso libre</span>
                 </div>
             </div>
 
@@ -213,18 +481,16 @@
         </div>
     </section>
 
-    <!-- Contacto -->
     <section class="section" id="contacto">
         <h2 class="section-title">Contacto</h2>
         <div class="contact-info">
-            <p><strong>📍 Dirección:</strong> Ciudad Apodaca, Nuevo León, México</p>
+            <p><strong>📍 Dirección:</strong> Calle Plinio Ordoñez 801, Hacienda del Topo 66072, Gral. Escobedo, N.L Mexico</p>
             <p><strong>📧 Email:</strong> contacto@cbtis258.edu.mx</p>
             <p><strong>📞 Teléfono:</strong> (81) XXXX-XXXX</p>
-            <p><strong>🕒 Horario:</strong> Lunes a Viernes, 7:00 AM - 3:00 PM</p>
+            <p><strong>🕒 Horario:</strong> Lunes a Viernes, 7:00 AM - 8:00 PM</p>
         </div>
     </section>
 
-    <!-- Modal de Carrera -->
     <div class="modal" id="careerModal">
         <div class="modal-content modal-large">
             <button class="close-btn" onclick="closeCareerModal()">✕</button>
@@ -232,7 +498,6 @@
         </div>
     </div>
 
-    <!-- Login Modal -->
     <div class="modal" id="loginModal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeLoginModal()">✕</button>
@@ -263,10 +528,9 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="footer">
         <p>&copy; 2024 CBTis 258 - Centro de Bachillerato Tecnológico Industrial y de Servicios</p>
-        <p>Ciudad Apodaca, Nuevo León, México</p>
+        <p>Calle Plinio Ordoñez 801, Hacienda del Topo 66072, Gral. Escobedo, N.L Mexico</p>
     </footer>
 
     <script src="script.js"></script>
